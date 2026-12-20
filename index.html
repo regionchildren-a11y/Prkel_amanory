@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Փրկենք Ամանորը 🎄 — Առաջնորդական Ակադեմիայի սաներից</title>
+<meta name="description" content="Առաջնորդական Ակադեմիայի սաները ՄԵՄ-ի մենթորներին նվիրում են ջերմություն՝ տեսանյութ և նամակ ապագային։">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&family=Noto+Serif+Armenian:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ====== ՀԻՄՆԱԿԱՆ ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ (փոխել միայն այս երկու տողը) ====== */
+  /* VIDEO_URL-ը դրվում է script-ի սկզբում, տես ներքևում */
+  :root{
+    --night:#0d1b3d; --night2:#16295a; --gold:#f2c14e; --snow:#ffffff; --rose:#ff7a8a;
+    --paper:#fff8ec; --ink:#2b2433;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; background:#16295a}
+  body{
+    margin:0; font-family:"Noto Sans Armenian",system-ui,sans-serif; color:var(--snow);
+    background:linear-gradient(180deg,var(--night) 0%,var(--night2) 55%,#1d3a78 100%) fixed;
+    line-height:1.6; min-height:100vh; overflow-x:hidden;
+  }
+  /* ձյուն */
+  .snow{position:fixed; inset:0; pointer-events:none; z-index:0}
+  .snow i{
+    position:absolute; top:-10px; width:6px; height:6px; border-radius:50%;
+    background:#fff; opacity:.75; animation:fall linear infinite;
+  }
+  @keyframes fall{to{transform:translateY(105vh) translateX(40px)}}
+  main{position:relative; z-index:1; max-width:860px; margin:0 auto; padding:0 20px 80px}
+  section{padding:56px 0 8px}
+  h1{
+    font-weight:800; font-size:clamp(34px,7vw,60px); line-height:1.15; margin:0 0 14px;
+    letter-spacing:-.5px;
+  }
+  h1 span{color:var(--gold)}
+  h2{font-weight:800; font-size:clamp(24px,4.5vw,34px); margin:0 0 14px; color:var(--gold)}
+  .hero{padding-top:72px; text-align:center}
+  .badge{
+    display:inline-block; padding:6px 16px; border-radius:999px; font-size:14px; font-weight:600;
+    background:rgba(242,193,78,.16); color:var(--gold); border:1px solid rgba(242,193,78,.4); margin-bottom:22px;
+  }
+  .lead{font-size:clamp(17px,2.6vw,20px); max-width:680px; margin:0 auto 12px; color:#e8ecfa}
+  .btn{
+    display:inline-block; margin-top:22px; padding:14px 28px; border-radius:14px; border:0; cursor:pointer;
+    font:inherit; font-weight:800; font-size:17px; color:#2b1d00; text-decoration:none;
+    background:linear-gradient(135deg,#ffd873,var(--gold)); box-shadow:0 8px 24px rgba(242,193,78,.28);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(242,193,78,.4)}
+  .btn:disabled{opacity:.6; cursor:wait; transform:none}
+  .card{
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:22px;
+    padding:18px; backdrop-filter:blur(6px);
+  }
+  .video{position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#0a1430}
+  .video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .soon{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:20px; color:#cdd6f4; font-size:18px;
+  }
+  .soon b{font-size:48px; display:block; margin-bottom:8px}
+  /* նամակի թուղթ */
+  .letter{
+    background:var(--paper); color:var(--ink); border-radius:20px; padding:26px 24px 28px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35); position:relative;
+  }
+  .letter::before{
+    content:"💌"; position:absolute; top:-22px; right:22px; font-size:40px;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));
+  }
+  .letter h2{color:#b4531f; margin-bottom:6px}
+  .letter p.hint{margin:0 0 18px; color:#6b5f73; font-size:16px}
+  label{display:block; font-weight:600; font-size:15px; margin:14px 0 6px; color:#4a3d52}
+  input[type=text],input[type=email],textarea{
+    width:100%; font:inherit; font-size:17px; color:var(--ink); background:#fff;
+    border:2px solid #eadfcb; border-radius:12px; padding:12px 14px; outline:none; transition:border-color .15s, box-shadow .15s;
+  }
+  input:focus,textarea:focus{border-color:var(--gold); box-shadow:0 0 0 4px rgba(242,193,78,.25)}
+  textarea{
+    min-height:220px; resize:vertical; font-family:"Noto Serif Armenian",Georgia,serif; line-height:1.8;
+    background:repeating-linear-gradient(#fff,#fff 31px,#f1e7d3 32px);
+  }
+  .count{text-align:right; font-size:13px; color:#8a7e92; margin-top:4px}
+  .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+  .note{font-size:13.5px; color:#7a6e82; margin:14px 0 0}
+  .err{
+    display:none; margin-top:14px; padding:12px 14px; border-radius:12px; font-size:15.5px;
+    background:#ffe3e3; color:#8a1f1f; border:1px solid #f5b5b5;
+  }
+  .err.show{display:block}
+  .done{display:none; text-align:center; padding:28px 8px 12px}
+  .done.show{display:block; animation:pop .5s ease}
+  .done .big{font-size:64px; line-height:1}
+  .done h3{font-size:clamp(22px,4vw,28px); margin:14px 0 8px; color:#b4531f}
+  .done p{margin:0 auto; max-width:480px; color:#4a3d52; font-size:18px}
+  @keyframes pop{from{opacity:0; transform:scale(.92)}to{opacity:1; transform:none}}
+  footer{text-align:center; color:#aab6dd; font-size:15px; padding:48px 0 0}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<main>
+  <!-- 1. Բացող տեքստ -->
+  <section class="hero">
+    <div class="badge">Առաջնորդական Ակադեմիայի սաներից · ՄԵՄ-ի մենթորներին</div>
+    <h1>Փրկենք <span>Ամանորը</span> 🎄</h1>
+    <p class="lead">Սա մեր նվերն է ձեզ՝ ՄԵՄ-ի մենթորներիդ։ Այս տարի մենք՝ Առաջնորդական Ակադեմիայի սաներս, որոշեցինք «փրկել Ամանորը»՝ ձեզ մի փոքր ուրախություն նվիրելով։</p>
+    <p class="lead">Դուք մեզ տվեցիք ժամանակ, գիտելիք և հավատ։ Մենք էլ ուզում ենք մի քիչ ջերմություն վերադարձնել։</p>
+    <p class="lead">Նայեք մեր տեսանյութը, իսկ հետո գրեք նամակ ձեր ապագային. այն կգա ձեզ մոտ հաջորդ Ամանորին։</p>
+    <a class="btn" href="#video">Նայել տեսանյութը ↓</a>
+  </section>
+
+  <!-- 2. Վիդեո -->
+  <section id="video">
+    <h2>Մեր նվերը ձեզ 🎬</h2>
+    <div class="card">
+      <div class="video" id="videoBox"></div>
+    </div>
+    <div style="text-align:center"><a class="btn" href="#letter">Գրել նամակ ապագային ↓</a></div>
+  </section>
+
+  <!-- 3. Նամակ ապագային -->
+  <section id="letter">
+    <div class="letter">
+      <div id="formWrap">
+        <h2>Նամակ ձեր ապագային</h2>
+        <p class="hint">Գրեք ինքներդ ձեզ։ Ինչ եք երազում, ինչով եք հպարտ, ինչ եք ուզում հիշել։ Նամակը ձեզ կգա հաջորդ Ամանորի գիշերը, հենց տարին փոխվի։</p>
+        <form id="f" novalidate>
+          <label for="name">Ձեր անունը</label>
+          <input type="text" id="name" name="name" autocomplete="given-name" maxlength="100" placeholder="Օրինակ՝ Անի">
+
+          <label for="email">Ձեր մեյլը</label>
+          <input type="email" id="email" name="email" autocomplete="email" maxlength="200" placeholder="name@gmail.com">
+
+          <label for="text">Ձեր նամակը</label>
+          <textarea id="text" name="letter" maxlength="4000" placeholder="Սիրելի ես, մեկ տարի անց…"></textarea>
+          <div class="count"><span id="cnt">0</span> / 4000</div>
+
+          <div class="hp" aria-hidden="true"><label>Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="err" id="err" role="alert"></div>
+          <div style="text-align:center"><button class="btn" id="send" type="submit">Ուղարկել ապագա 💌</button></div>
+          <p class="note">Նամակը պահում է ՄԵՄ թիմը և մեկ տարի անց ուղարկում է հենց ձեր մեյլին։ Ուղարկելուց հետո կստանաք նաև հաստատման մեյլ։</p>
+        </form>
+      </div>
+
+      <div class="done" id="done" role="status">
+        <div class="big">💌</div>
+        <h3>Ձեր նամակը հաջողությամբ պահպանվել է 💌</h3>
+        <p>Այն կստանաք մյուս տարի, նույն ժամանակ 💌</p>
+        <p style="margin-top:14px;font-size:16px;color:#7a6e82">Հաստատման մեյլը ուղարկել ենք ձեր հասցեին։ Եթե չտեսնեք, նայեք «Սպամ» թղթապանակը։</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Շնորհավոր Ամանոր։ Առաջնորդական Ակադեմիայի սաներ, ՄԵՄ 🎄</footer>
+</main>
+
+<script>
+(function(){
+  /* ============ ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ ============ */
+  // Երբ վիդեոն պատրաստ լինի, այստեղ դնել YouTube-ի հղումը, օրինակ՝ "https://youtu.be/XXXXXXXXXXX"
+  var VIDEO_URL = "";
+
+  // Activepieces-ի «ընդունում» հոսքի հղումը (/sync՝ որ էջը ստանա իրական պատասխան)
+  var WEBHOOK_URL = "https://ap.mem.team/api/v1/webhooks/nb2rR4KLJuEWo4cA8PY4a/sync";
+
+  var CONTACT = "akademikner@gmail.com";
+  /* ======================================== */
+
+  // ձյուն
+  var snow = document.getElementById('snow');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (var i = 0; i < 40; i++) {
+      var s = document.createElement('i');
+      var size = 3 + Math.random() * 5;
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.width = s.style.height = size + 'px';
+      s.style.animationDuration = (8 + Math.random() * 12) + 's';
+      s.style.animationDelay = (-Math.random() * 16) + 's';
+      s.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+      snow.appendChild(s);
+    }
+  }
+
+  // վիդեո
+  function ytId(u) {
+    var m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : "";
+  }
+  var box = document.getElementById('videoBox');
+  var id = VIDEO_URL ? ytId(VIDEO_URL) : "";
+  if (id) {
+    var fr = document.createElement('iframe');
+    fr.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0";
+    fr.title = "Մեր նվերը մենթորներին";
+    fr.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    fr.allowFullscreen = true;
+    fr.loading = "lazy";
+    box.appendChild(fr);
+  } else {
+    box.innerHTML = '<div class="soon"><div><b>🎬</b>Տեսանյութը շուտով…<br>Արդեն կարող եք գրել ձեր նամակը ներքևում</div></div>';
+  }
+
+  // նամակի ձև
+  var f = document.getElementById('f');
+  var nameEl = document.getElementById('name');
+  var emailEl = document.getElementById('email');
+  var textEl = document.getElementById('text');
+  var cnt = document.getElementById('cnt');
+  var err = document.getElementById('err');
+  var btn = document.getElementById('send');
+
+  textEl.addEventListener('input', function(){ cnt.textContent = textEl.value.length; });
+
+  function showErr(msg) { err.textContent = msg; err.classList.add('show'); }
+  function clearErr() { err.textContent = ''; err.classList.remove('show'); }
+
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearErr();
+    var name = nameEl.value.trim();
+    var email = emailEl.value.trim();
+    var letter = textEl.value.trim();
+
+    if (!name) { showErr('Խնդրում ենք գրել ձեր անունը։'); nameEl.focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showErr('Մեյլը ճիշտ չի թվում։ Ստուգեք, խնդրում ենք։'); emailEl.focus(); return; }
+    if (letter.length < 5) { showErr('Նամակը դեռ դատարկ է։ Գրեք մի քանի բառ ձեր ապագային 🙂'); textEl.focus(); return; }
+
+    btn.disabled = true;
+    var oldLabel = btn.textContent;
+    btn.textContent = 'Ուղարկվում է…';
+
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 40000);
+
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      // text/plain՝ որ բրաուզերը նախնական (preflight) հարցում չանի
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({
+        name: name, email: email, letter: letter,
+        website: document.getElementById('website').value
+      }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function(j){
+      if (!j || j.ok !== true) throw new Error('not ok');
+      document.getElementById('formWrap').style.display = 'none';
+      var d = document.getElementById('done');
+      d.classList.add('show');
+      d.scrollIntoView({behavior:'smooth', block:'center'});
+    }).catch(function(){
+      showErr('Չհաջողվեց պահպանել նամակը։ Ստուգեք ինտերնետը և փորձեք նորից։ Եթե չստացվի, գրեք մեզ՝ ' + CONTACT);
+      btn.disabled = false;
+      btn.textContent = oldLabel;
+    }).then(function(){ clearTimeout(timer); });
+  });
+})();
+</script>
+</body>
+</html>
